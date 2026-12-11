@@ -9,6 +9,7 @@ A small command line chatbot built on the Claude API with the official Python SD
 - **Error handling by type.** A bad key, rate limits, rejected requests (such as no credits), network failures, and server errors each get a clear message. The failed message is removed from history so the next call still works.
 - **Token and cost tracking.** Every turn prints input tokens, output tokens, the turn cost, and the session total.
 - **Streaming.** Replies appear word by word as Claude writes them.
+- **Model switching from settings.** Change one line in `.env` to switch between Haiku, Sonnet, and Opus.
 - **Clean exit.** Type quit or press Ctrl+C.
 
 ## Key safety
@@ -64,12 +65,15 @@ Claude: A list in Python is an ordered collection...
 
 ## Configuration
 
-Model and prices are set near the top of `chat.py`:
+Choose the model in `.env`:
 
-- `model="claude-haiku-5-5"` inside the stream call
-- `INPUT_PRICE` and `OUTPUT_PRICE` in dollars per token
+```
+CLAUDE_MODEL=claude-haiku-5-5
+```
 
-If you switch models, update the prices too, and check them against Anthropic's pricing page.
+Supported values are `claude-haiku-5-5`, `claude-sonnet-5-5`, and `claude-opus-5-5`. If the setting is missing, the app uses Haiku.
+
+Prices live in the `MODEL_PRICES` table near the top of `chat.py`, in dollars per million tokens. The model and its prices always come from the same entry, so cost tracking stays correct when you switch. To add a model, add a line to the table and check its prices on Anthropic's pricing page. If `CLAUDE_MODEL` names a model that isn't in the table, the app stops with a clear message.
 
 ## Project files
 

@@ -1,5 +1,8 @@
 """A simple command-line chatbot that talks to Claude."""
 
+import os
+import sys
+
 import anthropic
 from dotenv import load_dotenv
 
@@ -8,9 +11,33 @@ load_dotenv()
 client = anthropic.Anthropic()
 history = []
 
-# Haiku 5.5 prices, converted from "per million tokens" to "per one token"
-INPUT_PRICE = 0.10 / 1_000_000
-OUTPUT_PRICE = 0.50 / 1_000_000
+# A dictionary: a lookup table of key: value pairs in curly braces {}
+# Each key is a model name; each value is a tuple (a fixed pair of values)
+# holding (input price, output price) in dollars per million tokens
+MODEL_PRICES = {
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-opus-5-5": (4.00, 20.00),
+}
+
+# os.getenv reads a setting from the environment (loaded from .env)
+# The second value is the default, used if CLAUDE_MODEL is missing
+MODEL = os.getenv("CLAUDE_MODEL", "claude-haiku-5-5")
+
+# Stop early with a clear message if the model isn't in the table
+if MODEL not in MODEL_PRICES:
+    print(f"Error: no prices set for {MODEL}. Add it to MODEL_PRICES.")
+    # sys.exit() ends the program right here
+    sys.exit()
+
+# Look up the pair of prices and unpack it into two variables at once
+input_per_million, output_per_million = MODEL_PRICES[MODEL]
+
+# Convert from "per million tokens" to "per one token"
+INPUT_PRICE = input_per_million / 1_000_000
+OUTPUT_PRICE = output_per_million / 1_000_000
+
+# Running total for this session, starting at zero dollars
 total_cost = 0.0
 
 # Standing instructions Claude follows on every turn
@@ -23,7 +50,7 @@ SYSTEM_PROMPT = (
     "and keep every answer under 4 sentences."
 )
 
-print("Chat with Claude. Type quit to exit.")
+print(f"Chat with Claude ({MODEL}). Type quit to exit.")
 
 while True:
     # Ctrl+C raises KeyboardInterrupt; catch it and exit cleanly
@@ -45,7 +72,7 @@ while True:
         print("Claude: ", end="", flush=True)
 
         with client.messages.stream(
-            model="claude-haiku-5-5",
+            model=MODEL,
             max_tokens=2000,
             system=SYSTEM_PROMPT,
             messages=history,
