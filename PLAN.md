@@ -19,7 +19,7 @@
 - [x] Add requirements.txt so anyone can rebuild the environment
 - [x] Add .env.example showing the variable name with no real key
 - [x] Initialize Git, confirm .env is not tracked, and push to GitHub
-- [ ] Move model name and prices into settings so switching models is one change
+- [x] Move model name and prices into settings so switching models is one change
 
 ## Later
 
