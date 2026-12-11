@@ -15,10 +15,10 @@
 
 ## Next
 
-- [ ] Add __pycache__ to .gitignore
-- [ ] Add requirements.txt so anyone can rebuild the environment
+- [x] Add __pycache__ to .gitignore
+- [x] Add requirements.txt so anyone can rebuild the environment
 - [ ] Add .env.example showing the variable name with no real key
-- [ ] Initialize Git, confirm .env is not tracked, and push to GitHub
+- [x] Initialize Git, confirm .env is not tracked, and push to GitHub
 - [ ] Move model name and prices into settings so switching models is one change
 
 ## Later
