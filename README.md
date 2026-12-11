@@ -28,7 +28,7 @@ A small command line chatbot built on the Claude API with the official Python SD
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install anthropic python-dotenv
+pip install -r requirements.txt
 ```
 
 Create a file named `.env` in the project folder with one line:
@@ -74,6 +74,7 @@ If you switch models, update the prices too, and check them against Anthropic's 
 | File | Purpose |
 |------|---------|
 | `chat.py` | The chatbot |
+| `requirements.txt` | Pinned package versions for setup |
 | `.env` | Your API key (never committed) |
 | `.gitignore` | Keeps secrets and the virtual environment out of Git |
 | `.cursorignore` | Keeps the key away from Cursor's AI |
