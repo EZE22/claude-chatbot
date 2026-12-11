@@ -31,11 +31,13 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Create a file named `.env` in the project folder with one line:
+Copy the template to create your own `.env` file:
 
+```powershell
+Copy-Item .env.example .env
 ```
-ANTHROPIC_API_KEY=your-key-here
-```
+
+Then open `.env` and replace `your-key-here` with your real key.
 
 ## Run
 
@@ -75,6 +77,7 @@ If you switch models, update the prices too, and check them against Anthropic's 
 |------|---------|
 | `chat.py` | The chatbot |
 | `requirements.txt` | Pinned package versions for setup |
+| `.env.example` | Template showing the required setting, with a fake value |
 | `.env` | Your API key (never committed) |
 | `.gitignore` | Keeps secrets and the virtual environment out of Git |
 | `.cursorignore` | Keeps the key away from Cursor's AI |
