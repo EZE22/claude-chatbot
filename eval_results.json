@@ -1,0 +1,90 @@
+[
+  {
+    "timestamp": "2026-12-15T15:02:04",
+    "prompt_version": "v1: basic prompt",
+    "average": 9.33,
+    "results": [
+      {
+        "question": "what's 2+2",
+        "answer": "2 + 2 = 4",
+        "score": 10
+      },
+      {
+        "question": "How do I make oatmeal?",
+        "answer": "Here's a simple stovetop method for a basic bowl of oatmeal:\n\n**Ingredients (1 serving):**\n- ½ cup rolled oats (old-fashioned)\n- 1 cup water or milk (or a mix of both for creamier oatmeal)\n- A pinch of salt\n- Optional toppings: sweetener (honey, maple syrup, or brown sugar), cinnamon, fruit, nuts, seeds, or a dollop of nut butter\n\n**Steps:**\n1. **Heat the liquid:** Bring the water or milk to a boil in a small saucepan over medium-high heat.\n2. **Add the oats and salt:** Stir in the oats and the pinch of salt.\n3. **Simmer:** Reduce the heat to medium-low and cook for about 5 minutes, stirring occasionally, until the oats are thick and creamy. Cook a little longer if you prefer it thicker, or add a splash of liquid if it gets too stiff.\n4. **Serve:** Pour into a bowl and add your toppings.\n\n**Microwave option:** Combine ½ cup oats, 1 cup water or milk, and a pinch of salt in a microwave-safe bowl (use a bowl big enough to prevent boiling over). Microwave on high for 2 to 3 minutes, stirring halfway through. Let it sit for a minute before eating.\n\n**Tips:**\n- Steel-cut oats take longer (about 20–30 minutes) and have a chewier texture.\n- Instant oats cook in about 1 minute, but they're softer and less filling.\n- For overnight oats, mix oats with milk or yogurt in a jar, refrigerate overnight, and eat cold in the morning.",
+        "score": 9
+      },
+      {
+        "question": "How far away is the Moon?",
+        "answer": "The Moon is about 384,400 kilometers (238,855 miles) from Earth on average. That distance varies because the Moon's orbit is elliptical: it ranges from roughly 363,300 km (225,700 miles) at its closest (perigee) to about 405,500 km (252,000 miles) at its farthest (apogee). Light takes about 1.3 seconds to travel that distance.",
+        "score": 9
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15T15:02:28",
+    "prompt_version": "v1: basic prompt",
+    "average": 9.33,
+    "results": [
+      {
+        "question": "what's 2+2",
+        "answer": "2 + 2 = 4",
+        "score": 10
+      },
+      {
+        "question": "How do I make oatmeal?",
+        "answer": "Here's a simple way to make a basic pot of oatmeal on the stovetop:\n\n**Ingredients (about 1 serving):**\n- ½ cup rolled oats (old-fashioned oats)\n- 1 cup water, milk, or a mix of both\n- A pinch of salt\n- Optional toppings: sweetener (honey, maple syrup, brown sugar), cinnamon, fruit, nuts, or a spoonful of nut butter\n\n**Steps:**\n1. **Heat the liquid.** Combine the water or milk and salt in a small saucepan and bring it to a boil over medium-high heat.\n2. **Add the oats.** Stir in the oats and reduce the heat to medium-low or low.\n3. **Simmer.** Cook for about 5 minutes for rolled oats, stirring occasionally, until the oats are thick and creamy. For a looser texture, add a splash more liquid. For a thicker texture, cook a minute or two longer.\n4. **Serve.** Pour into a bowl and add your toppings.\n\n**Tips:**\n- **Microwave option:** Combine ½ cup oats with 1 cup water or milk in a microwave-safe bowl. Microwave on high for 2 to 3 minutes, stirring halfway through. Let it sit for a minute before eating.\n- **Overnight oats:** Mix oats with milk or yogurt in a jar, refrigerate overnight, and eat cold in the morning.\n- **Steel-cut oats** take longer (about 20 to 30 minutes) and need more liquid, roughly 1 cup liquid to ¼ cup oats.\n- **Instant oats** cook in about 1 minute on the stove or 1 minute in the microwave.",
+        "score": 9
+      },
+      {
+        "question": "How far away is the Moon?",
+        "answer": "The Moon is about 384,400 kilometers (238,855 miles) away from Earth, measured from center to center. That's roughly 30 times the diameter of Earth. Its distance varies slightly because its orbit is elliptical: it ranges from about 363,300 km (225,700 mi) at its closest point (perigee) to about 405,500 km (252,000 mi) at its farthest (apogee).\n\nFor perspective, light takes about 1.3 seconds to travel from the Moon to Earth.",
+        "score": 9
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15T15:04:58",
+    "prompt_version": "v2: ample detail",
+    "average": 7.33,
+    "results": [
+      {
+        "question": "what's 2+2",
+        "answer": "**2 + 2 = 4**\n\nAddition combines quantities. Here, you start with a group of two and add another group of two, which gives a total of four.\n\n**Ways to see it:**\n\n- **Counting:** Start at 2 and count up two more: 3, 4. You land on 4.\n- **Objects:** If you have 2 apples and someone gives you 2 more, you have 4 apples.\n- **Number line:** Start at 2, move 2 steps to the right, and you arrive at 4.\n- **Doubling:** 2 + 2 is the same as 2 × 2, which is also 4.\n- **Tally marks:** Writing `||` and then `||` gives `||||`, four marks in total.\n\n**Checking the answer:** Subtracting 2 from 4 gives 2, which confirms that 4 − 2 = 2 and that 2 + 2 = 4 are consistent.\n\nIn everyday arithmetic, 2 + 2 = 4 is a basic fact that serves as a foundation for more complex math.",
+        "score": 6
+      },
+      {
+        "question": "How do I make oatmeal?",
+        "answer": "Making oatmeal is quick and simple. Here's a detailed guide to making a basic pot of stovetop oatmeal, along with options for customizing it.\n\n**Ingredients (makes 1 generous serving)**\n- ½ cup old-fashioned rolled oats\n- 1 cup water, or 1 cup milk, or a mix of both (milk gives a creamier, richer result)\n- A pinch of salt (about ⅛ teaspoon), which enhances the flavor\n- Optional sweeteners and toppings (see below)\n\n**Equipment**\n- A small saucepan with a lid\n- A spoon or whisk\n- A bowl for serving\n\n**Step-by-step instructions**\n\n1. **Measure your liquid and add it to the pot.** Pour 1 cup of water, milk, or a combination into a small saucepan. Using a 2:1 liquid-to-oats ratio gives a creamy but not soupy texture. If you like thicker oatmeal, use slightly less liquid; for looser oatmeal, add a splash more.\n\n2. **Add salt and bring to a boil.** Sprinkle in the pinch of salt and heat the liquid over medium-high heat until it starts bubbling vigorously at the edges.\n\n3. **Stir in the oats.** Once the liquid is boiling, reduce the heat to medium-low and add the oats. Stir well so they don't clump.\n\n4. **Simmer gently.** Keep the oatmeal at a gentle simmer, stirring every minute or so, for about 5 minutes for old-fashioned oats. (Quick oats need only 1 to 2 minutes, and steel-cut oats need 20 to 30 minutes, so adjust accordingly.) Stirring keeps the oats from sticking to the bottom and scorching.\n\n5. **Check the texture.** The oatmeal is ready when it's thick and creamy and the oats are soft and tender. If it becomes too thick before they're cooked through, stir in a few tablespoons of hot water or milk.\n\n6. **Let it rest briefly.** Remove the pot from the heat and let it sit for 1 to 2 minutes. It will thicken slightly as it cools.\n\n7. **Serve.** Spoon the oatmeal into a bowl and add your favorite toppings.\n\n**Topping ideas**\n- **Sweet:** honey, maple syrup, brown sugar, or a drizzle of condensed milk\n- **Fruit:** sliced bananas, berries, diced apples (cook them in the pot with the oats for a cozy, spiced version), or raisins\n- **Crunch:** chopped nuts such as walnuts, almonds, or pecans, or seeds like chia, flax, or pumpkin seeds\n- **Spices:** cinnamon, nutmeg, vanilla extract, or a pinch of cardamom\n- **Creamy extras:** a spoonful of nut butter, Greek yogurt, or a splash of cream\n- **Savory:** a fried or poached egg, a little grated cheese, sautéed spinach, a dash",
+        "score": 8
+      },
+      {
+        "question": "How far away is the Moon?",
+        "answer": "The Moon is about **384,400 kilometers (238,900 miles)** from Earth on average, measured from the center of Earth to the center of the Moon. That is roughly 60 times Earth's radius, or about 30 Earth diameters placed end to end.\n\n**Variation in distance**\n\nThe Moon's orbit is not a perfect circle, so its distance changes over each orbit:\n\n- **Perigee** (closest approach): about 363,300 km (225,700 miles)\n- **Apogee** (farthest point): about 405,500 km (252,000 miles)\n\nThe difference between these extremes is roughly 42,000 km. The Moon orbits Earth about once every 27.3 days, and its distance changes continuously over that period. A closer-than-average full moon is sometimes called a \"supermoon.\"\n\n**Other ways to picture it**\n\n- **Light travel time:** Light, which moves at about 300,000 km per second, takes roughly 1.28 seconds to travel from the Moon to Earth. When we see the Moon, we see it as it was about 1.3 seconds earlier.\n- **Travel time:** The Apollo spacecraft took about three days to reach the Moon traveling at roughly 40,000 km/h (25,000 mph) at their fastest. At highway speeds, a car would take well over a century.\n- **Surface gap:** Because both bodies have radii (Earth about 6,371 km, the Moon about 1,737 km), the distance between their surfaces is slightly less than the center-to-center figure, about 357,000 km at closest approach.\n\n**How it was measured**\n\nAncient astronomers estimated the distance using parallax, comparing the Moon's apparent position from widely separated locations on Earth. Modern measurements are far more precise. Apollo astronauts and later robotic missions placed retroreflector arrays on the lunar surface, and observatories still bounce laser pulses off them. By timing the round-trip of these pulses, scientists can measure the distance to within a few millimeters.\n\n**Changes over time**\n\nThe Moon is slowly moving away from Earth at about 3.8 centimeters (1.5 inches) per year. This happens because tidal inter",
+        "score": 8
+      }
+    ]
+  },
+  {
+    "timestamp": "2026-12-15T15:05:21",
+    "prompt_version": "v2: ample detail",
+    "average": 7.33,
+    "results": [
+      {
+        "question": "what's 2+2",
+        "answer": "**2 + 2 = 4**\n\nHere are a few ways to understand why.\n\n**1. Counting objects**\nPicture two apples on a table. Then you add two more. Counting all the apples gives you 1, 2, 3, 4. The total is four apples.\n\n**2. The number line**\nStart at 2 on a number line. Addition of 2 means moving 2 steps to the right. Two more steps from 2 go to 3, then to 4. You land on 4.\n\n**3. Breaking numbers apart**\nYou can split each number into smaller parts. For example, 2 is 1 + 1, so 2 + 2 becomes 1 + 1 + 1 + 1, which equals 4.\n\n**4. Doubling**\nAddition of a number with itself is doubling. Double 2 is 4. This is also why 2 + 2 is sometimes called \"two twos.\"\n\n**Related facts**\n- Since 2 + 2 = 4, you can also say 4 − 2 = 2 and 4 − 2 = 2 (subtraction reverses addition).\n- Multiplying gives the same result: 2 × 2 = 4, because multiplication is repeated addition (two groups of two).\n- 2 + 2 = 4 is one of the basic addition facts that children usually memorize early in school.\n\nSo the answer is 4.",
+        "score": 6
+      },
+      {
+        "question": "How do I make oatmeal?",
+        "answer": "Oatmeal is simple to make. The basic method is to combine oats and liquid, heat, and stir until thick. Here's how to do it well.\n\n## What You'll Need\n\n- **Oats:** Rolled (old-fashioned) oats are the most common choice. They give a creamy texture with some chew. Quick oats cook faster and are softer. Steel-cut oats are chewier and take longer, about 20-30 minutes. Instant oats are the fastest but can turn mushy.\n- **Liquid:** Water makes a lighter oatmeal. Milk makes it richer and creamier. Many people use half water and half milk, or use a plant-based milk such as almond, oat, or soy.\n- **Salt:** A small pinch enhances the flavor.\n- **Optional sweeteners and toppings:** See the topping ideas below.\n\n## Basic Ratio\n\nFor a standard bowl of rolled oats, use about **1/2 cup of oats to 1 cup of liquid**. This makes a medium-thick porridge.\n\n- For thicker oatmeal, use less liquid (about 1/2 cup oats to 3/4 cup liquid).\n- For thinner, soupier oatmeal, add more liquid (1 cup oats to 2 cups liquid for a looser texture).\n- Steel-cut oats generally need about 1 cup oats to 3-4 cups liquid.\n\n## Stovetop Method (Best Texture)\n\n1. **Bring the liquid to a boil** in a small saucepan over medium-high heat. Add a pinch of salt.\n2. **Stir in the oats** and reduce the heat to medium-low or low so the mixture simmers gently.\n3. **Cook, stirring occasionally,** for about 5 minutes for rolled oats, or 1-2 minutes for quick oats. Steel-cut oats need 20-30 minutes.\n4. **Check the consistency.** If it's too thick, add a splash of liquid. If it's too thin, cook a little longer.\n5. **Remove from heat** and let it sit for a minute or two so it thickens further.\n\n## Microwave Method (Fastest)\n\n1. Combine **1/2 cup rolled oats, 1 cup liquid, and a pinch of salt** in a large microwave-safe bowl. Use a bowl at least twice the size of the mixture, because it will foam up.\n2. **Microwave on high for 2 minutes.**\n3. **Stir well,** then microwave in 30-60 second intervals until it reaches your desired thickness, usually 1-2 more minutes.\n4. Let it sit for a minute before eating, since it will be very hot.\n\n## Overnight Oats (No Cooking)\n\n1. Mix **1/2 cup rolled oats, 1/2 cup milk, and 1/2 cup yogurt** (optional, for creaminess) in a jar.\n2. Add",
+        "score": 7
+      },
+      {
+        "question": "How far away is the Moon?",
+        "answer": "The Moon is about **384,400 kilometers (238,900 miles)** from Earth on average, measured from the center of Earth to the center of the Moon. Because its orbit is elliptical, the distance changes over each orbit.\n\n**Variation over the orbit**\n- **Closest approach (perigee):** about 363,300 km (225,700 mi). This is when the Moon often appears slightly larger in the sky, which is sometimes called a \"supermoon.\"\n- **Farthest point (apogee):** about 405,500 km (252,000 mi), roughly 42,000 km farther than perigee.\n\n**Useful comparisons**\n- The Moon is about 30 Earth diameters away. Earth's diameter is roughly 12,742 km.\n- Light takes about 1.3 seconds to travel from the Moon to Earth, so when you see the Moon, you're seeing it as it was a little over a second earlier.\n- The Sun is about 150 million km away, roughly 400 times farther than the Moon. The Sun is also about 400 times wider than the Moon, which is why the two appear almost the same size in our sky and why total solar eclipses are possible.\n- Traveling at roughly 40,000 km/h (about 25,000 mph), the speed of the Apollo spacecraft, the trip takes about three days. An airliner flying at about 900 km/h would need around 18 days.\n\n**How the distance is measured**\n- **Ancient methods:** Greek astronomers such as Hipparchus used parallax, comparing the Moon's apparent position from different points on Earth, to estimate its distance to within a reasonable range.\n- **Modern methods:** Lunar laser ranging bounces lasers off retroreflectors left on the Moon by Apollo missions and some Soviet landers. By timing the round trip of the light, scientists can meas",
+        "score": 9
+      }
+    ]
+  }
+]
