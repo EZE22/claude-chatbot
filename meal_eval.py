@@ -83,7 +83,8 @@ def run_prompt(prompt_inputs):
     """Fill one athlete's inputs into the prompt template and get a meal plan.
 
     This template is the prompt being evaluated. Change it here to test
-    a new prompt version.
+    a new prompt version. XML tags separate the athlete's data from the
+    guidelines so each section has a clear start and end.
 
     Args:
         prompt_inputs: A dictionary with height, weight, goal, and restrictions.
@@ -91,17 +92,20 @@ def run_prompt(prompt_inputs):
     Returns:
         Claude's meal plan text, or None if no text came back.
     """
-    # v3: added output guidelines (v2: about 6.67 average; v3: about 7.78, 100% pass over 3 runs)
-    # Guidelines 1 to 6 come from the lesson; 7 and 8 target weaknesses the grader found
+    # v4: XML tags around inputs and guidelines
+    # v3: about 7.78 average, 100% pass; v4: about 7.78, 100% pass (no measurable change)
+    # Kept the tags for readability and to support larger inputs later
     prompt = f"""
 Generate a one-day meal plan for an athlete that meets their dietary restrictions.
 
+<athlete_information>
 - Height: {prompt_inputs["height"]}
 - Weight: {prompt_inputs["weight"]}
 - Goal: {prompt_inputs["goal"]}
 - Dietary restrictions: {prompt_inputs["restrictions"]}
+</athlete_information>
 
-Guidelines:
+<guidelines>
 1. Include an accurate daily calorie amount
 2. Show protein, fat, and carb amounts
 3. Specify when to eat each meal
@@ -110,10 +114,10 @@ Guidelines:
 6. Keep it budget-friendly if mentioned
 7. Make sure the meal totals add up to the daily calorie and macro totals
 8. Keep it compact: output only the meal plan, with no extra sections such as tips, supplements, or race-day advice
+</guidelines>
 """
     # 16000 tokens because guideline 7's arithmetic makes Claude think much longer
     return chat(prompt, max_tokens=16000)
-
 
 def grade_by_model(test_case, output, attempts=3):
     """Use Claude as a judge to grade one meal plan, retrying on bad replies.
