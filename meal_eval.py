@@ -23,6 +23,11 @@ The output should include:
 - Meals with exact foods, portions, and timing
 """
 
+# Gold-standard plan for a held-out athlete (not in meal_dataset.json, to avoid data leakage)
+# Kept in its own file so it is easy to swap, and so braces in the text cannot break the f-string
+with open("example_output.txt", "r", encoding="utf-8") as file:
+    example_output = file.read()
+
 
 def chat(prompt, max_tokens=1000):
     """Send a single prompt to Claude and return the reply text.
@@ -83,8 +88,8 @@ def run_prompt(prompt_inputs):
     """Fill one athlete's inputs into the prompt template and get a meal plan.
 
     This template is the prompt being evaluated. Change it here to test
-    a new prompt version. XML tags separate the athlete's data from the
-    guidelines so each section has a clear start and end.
+    a new prompt version. XML tags separate the athlete's data, the
+    guidelines, and the one-shot example.
 
     Args:
         prompt_inputs: A dictionary with height, weight, goal, and restrictions.
@@ -92,9 +97,13 @@ def run_prompt(prompt_inputs):
     Returns:
         Claude's meal plan text, or None if no text came back.
     """
-    # v4: XML tags around inputs and guidelines
-    # v3: about 7.78 average, 100% pass; v4: about 7.78, 100% pass (no measurable change)
-    # Kept the tags for readability and to support larger inputs later
+    # Version history (each averaged over 3 runs):
+    # v1 question prompt: 5.67, 0% pass
+    # v2 clear and direct first line: about 6.67, 33 to 67% pass
+    # v3 specific guidelines: about 7.78, 100% pass
+    # v4 XML tags: about 7.78, 100% pass (no change, kept for readability)
+    # v5 one-shot example: about 7.89, 100% pass; more consistent format,
+    #    but plans copy the example's meal times and dinner pattern
     prompt = f"""
 Generate a one-day meal plan for an athlete that meets their dietary restrictions.
 
@@ -115,9 +124,26 @@ Generate a one-day meal plan for an athlete that meets their dietary restriction
 7. Make sure the meal totals add up to the daily calorie and macro totals
 8. Keep it compact: output only the meal plan, with no extra sections such as tips, supplements, or race-day advice
 </guidelines>
+
+Here is an example input with an ideal response:
+
+<example>
+<sample_input>
+- Height: 180
+- Weight: 75
+- Goal: Maintain weight and improve power
+- Dietary restrictions: Lactose intolerance
+</sample_input>
+<ideal_output>
+{example_output}
+</ideal_output>
+</example>
+
+This example is ideal because it is compact, gives exact foods, portions in grams, and meal times, and its meal totals match the daily calorie and macro totals. Match its format and level of detail, but choose foods that fit the athlete above.
 """
     # 16000 tokens because guideline 7's arithmetic makes Claude think much longer
     return chat(prompt, max_tokens=16000)
+
 
 def grade_by_model(test_case, output, attempts=3):
     """Use Claude as a judge to grade one meal plan, retrying on bad replies.
@@ -245,17 +271,20 @@ def run_eval(dataset):
     return results
 
 
-# Load the fixed dataset saved by generate_meal_dataset.py
-with open("meal_dataset.json", "r", encoding="utf-8") as file:
-    dataset = json.load(file)
+# Runs only when this file is run directly, not when another file imports it
+# (make_example.py imports run_prompt and grade_by_model without triggering the eval)
+if __name__ == "__main__":
+    # Load the fixed dataset saved by generate_meal_dataset.py
+    with open("meal_dataset.json", "r", encoding="utf-8") as file:
+        dataset = json.load(file)
 
-# Run the full eval
-results = run_eval(dataset)
+    # Run the full eval
+    results = run_eval(dataset)
 
-# One short line per athlete; [:70] trims the scenario so lines stay readable
-for result in results:
-    print(f'{result["score"]:<3} {result["scenario"][:70]}')
+    # One short line per athlete; [:70] trims the scenario so lines stay readable
+    for result in results:
+        print(f'{result["score"]:<3} {result["scenario"][:70]}')
 
-# Save full details (plans and reasoning) to a file instead of printing them
-with open("meal_eval_results.json", "w", encoding="utf-8") as file:
-    json.dump(results, file, indent=2, ensure_ascii=False)
+    # Save full details (plans and reasoning) to a file instead of printing them
+    with open("meal_eval_results.json", "w", encoding="utf-8") as file:
+        json.dump(results, file, indent=2, ensure_ascii=False)

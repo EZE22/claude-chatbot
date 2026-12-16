@@ -1,0 +1,12 @@
+# One-Day Meal Plan (Dairy-Free)
+
+**Daily Targets:** ~3,000 kcal | Protein 141 g | Carbs 393 g | Fat 98 g
+
+| Time | Meal | Foods and Portions | kcal | Protein (g) | Carbs (g) | Fat (g) |
+|---|---|---|---|---|---|---|
+| **07:00** | **Breakfast** | Rolled oats, dry: 90 g<br>Fortified unsweetened soy milk: 300 g<br>Banana: 120 g<br>Blueberries: 80 g<br>Honey: 10 g<br>Peanut butter: 15 g | 820 | 31 | 129 | 20 |
+| **12:30** | **Lunch** | Chicken breast, cooked: 120 g<br>White rice, cooked: 250 g<br>Broccoli, cooked: 150 g<br>Olive oil: 15 g | 701 | 48 | 80 | 21 |
+| **16:00** | **Pre-training snack** | Whole-grain bread (dairy-free), 2 slices: 60 g<br>Banana: 118 g<br>Honey: 15 g | 310 | 9 | 64 | 2 |
+| **19:30** | **Dinner** | Salmon, cooked: 130 g<br>Sweet potato, baked: 300 g<br>Spinach, raw: 100 g<br>Avocado: 30 g<br>Olive oil: 10 g | 712 | 38 | 68 | 32 |
+| **21:00** | **Evening snack** | Rolled oats, dry: 40 g (cooked with water)<br>Almonds: 40 g<br>Honey: 20 g | 475 | 15 | 52 | 23 |
+| | **Daily Total** | | **3,018** | **141** | **393** | **98** |
