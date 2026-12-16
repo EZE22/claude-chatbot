@@ -89,9 +89,10 @@ def run_prompt(prompt_inputs):
         prompt_inputs: A dictionary with height, weight, goal, and restrictions.
 
     Returns:
-        Claude's meal plan text.
+        Claude's meal plan text, or None if no text came back.
     """
-    # v2: clear and direct first line (v1: 5.67 average, 0% pass; v2: about 6.67 over 3 runs)
+    # v3: added output guidelines (v2: about 6.67 average; v3: about 7.78, 100% pass over 3 runs)
+    # Guidelines 1 to 6 come from the lesson; 7 and 8 target weaknesses the grader found
     prompt = f"""
 Generate a one-day meal plan for an athlete that meets their dietary restrictions.
 
@@ -99,9 +100,19 @@ Generate a one-day meal plan for an athlete that meets their dietary restriction
 - Weight: {prompt_inputs["weight"]}
 - Goal: {prompt_inputs["goal"]}
 - Dietary restrictions: {prompt_inputs["restrictions"]}
+
+Guidelines:
+1. Include an accurate daily calorie amount
+2. Show protein, fat, and carb amounts
+3. Specify when to eat each meal
+4. Use only foods that fit the restrictions
+5. List all portion sizes in grams
+6. Keep it budget-friendly if mentioned
+7. Make sure the meal totals add up to the daily calorie and macro totals
+8. Keep it compact: output only the meal plan, with no extra sections such as tips, supplements, or race-day advice
 """
-    # 8000 tokens so thinking and a full plan both fit without truncation
-    return chat(prompt, max_tokens=8000)
+    # 16000 tokens because guideline 7's arithmetic makes Claude think much longer
+    return chat(prompt, max_tokens=16000)
 
 
 def grade_by_model(test_case, output, attempts=3):
@@ -168,6 +179,9 @@ Do not use double quotes inside your text values. Use single quotes instead.
 def run_test_case(test_case):
     """Run one athlete through the prompt, grade the plan, and package the result.
 
+    If the prompt returns no text, the result is scored 0 without calling
+    the grader, so a pipeline failure is never mistaken for a bad plan.
+
     Args:
         test_case: A dictionary with "scenario" and "prompt_inputs" keys.
 
@@ -175,6 +189,16 @@ def run_test_case(test_case):
         A dictionary with the scenario, output, score, and reasoning.
     """
     output = run_prompt(test_case["prompt_inputs"])
+
+    # No text means thinking used the whole token budget; skip the grader
+    if output is None:
+        return {
+            "scenario": test_case["scenario"],
+            "output": None,
+            "score": 0,
+            "reasoning": "No text returned. The model hit max_tokens before writing a plan.",
+        }
+
     grade = grade_by_model(test_case, output)
 
     # Keep the scenario so each result is easy to identify
