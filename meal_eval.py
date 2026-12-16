@@ -91,31 +91,36 @@ def run_prompt(prompt_inputs):
     Returns:
         Claude's meal plan text.
     """
-    # Deliberately weak v1 prompt to set a baseline (average 5.67, pass rate 0%)
+    # v2: clear and direct first line (v1: 5.67 average, 0% pass; v2: about 6.67 over 3 runs)
     prompt = f"""
-What should this person eat?
+Generate a one-day meal plan for an athlete that meets their dietary restrictions.
 
 - Height: {prompt_inputs["height"]}
 - Weight: {prompt_inputs["weight"]}
 - Goal: {prompt_inputs["goal"]}
 - Dietary restrictions: {prompt_inputs["restrictions"]}
 """
-    # 4000 tokens so thinking cannot use up the whole budget and leave no text
-    return chat(prompt, max_tokens=4000)
+    # 8000 tokens so thinking and a full plan both fit without truncation
+    return chat(prompt, max_tokens=8000)
 
 
-def grade_by_model(test_case, output):
-    """Use Claude as a judge to grade one meal plan.
+def grade_by_model(test_case, output, attempts=3):
+    """Use Claude as a judge to grade one meal plan, retrying on bad replies.
 
     The judge sees the task, the athlete's inputs, the output, and the
-    extra criteria, and explains its assessment before scoring.
+    extra criteria, and explains its assessment before scoring. If the
+    reply is not valid JSON or is missing keys, it asks again.
 
     Args:
         test_case: A dictionary with "scenario" and "prompt_inputs" keys.
         output: The meal plan Claude wrote for that athlete.
+        attempts: How many times to try before giving up.
 
     Returns:
         A dictionary with "strengths", "weaknesses", "reasoning", and "score".
+
+    Raises:
+        ValueError: If every attempt returns unusable JSON.
     """
     # json.dumps turns the inputs dictionary into text for the prompt
     eval_prompt = f"""
@@ -137,10 +142,27 @@ Provide your evaluation as a JSON object with:
 - "score": A number between 1-10
 
 Respond with only the JSON object. Do not use code fences or add any other text.
+Do not use double quotes inside your text values. Use single quotes instead.
 """
-    # Extra room so the judge's thinking does not cut off the JSON
-    eval_text = chat(eval_prompt, max_tokens=4000)
-    return parse_json(eval_text)
+    # range(3) gives 0, 1, 2, so this tries up to three times
+    for attempt in range(attempts):
+        # Extra room so the judge's thinking does not cut off the JSON
+        eval_text = chat(eval_prompt, max_tokens=8000)
+
+        try:
+            grade = parse_json(eval_text)
+            # Only accept a reply that has the keys the pipeline needs
+            if "score" in grade and "reasoning" in grade:
+                return grade
+        # Broken JSON, or a None reply (None has no .strip), falls through to retry
+        except (json.JSONDecodeError, AttributeError):
+            pass
+
+        # attempt + 1 shows 1, 2, 3 instead of 0, 1, 2
+        print(f"[Grader reply unusable, retrying ({attempt + 1}/{attempts})]")
+
+    # Only reached if every attempt failed
+    raise ValueError("Grader failed to return valid JSON after all retries")
 
 
 def run_test_case(test_case):
