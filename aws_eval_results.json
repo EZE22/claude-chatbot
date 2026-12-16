@@ -1,0 +1,35 @@
+[
+  {
+    "output": "import boto3\n\ndef count_s3_objects(bucket_name):\n    s3 = boto3.client(\"s3\")\n    paginator = s3.get_paginator(\"list_objects_v2\")\n    total = 0\n    for page in paginator.paginate(Bucket=bucket_name):\n        total += page.get(\"KeyCount\", 0)\n    return total",
+    "test_case": {
+      "task": "Write a Python function that takes an S3 bucket name and returns the total number of objects in that bucket using boto3 pagination.",
+      "format": "python"
+    },
+    "score": 9.0,
+    "model_score": 8,
+    "syntax_score": 10,
+    "reasoning": "The solution is correct and concise. The list_objects_v2 paginator yields pages, and KeyCount gives the number of keys in each page, so summing it gives the total object count. It also avoids loading all keys into memory. The main gaps are robustness and configurability: it does not handle bucket or permission errors and does not allow injecting a client or session. It also counts only current keys in unversioned buckets, which is fine for the stated task but worth noting. These are refinements rather than defects in the core logic."
+  },
+  {
+    "output": "{\n\"Version\": \"2012-10-17\",\n\"Statement\": [\n{\n\"Sid\": \"ReadOnlyListBucket\",\n\"Effect\": \"Allow\",\n\"Action\": \"s3:ListBucket\",\n\"Resource\": \"arn:aws:s3:::reports-bucket\"\n},\n{\n\"Sid\": \"ReadOnlyGetObject\",\n\"Effect\": \"Allow\",\n\"Action\": \"s3:GetObject\",\n\"Resource\": \"arn:aws:s3:::reports-bucket/*\"\n}\n]\n}",
+    "test_case": {
+      "task": "Write a JSON IAM policy document that allows read-only access (s3:GetObject and s3:ListBucket) to a single S3 bucket named 'reports-bucket'.",
+      "format": "json"
+    },
+    "score": 9.5,
+    "model_score": 9,
+    "syntax_score": 10,
+    "reasoning": "The policy is valid IAM JSON with the correct version, and each statement uses the right resource ARN for its action. It grants exactly the requested read-only access to 'reports-bucket' and nothing more. The weaknesses are minor and situational: KMS permissions depend on the bucket's encryption setup, and prefix-level conditions are optional refinements not required by the task."
+  },
+  {
+    "output": "^i-([0-9a-f]{8}|[0-9a-f]{17})$",
+    "test_case": {
+      "task": "Write a regex that matches valid AWS EC2 instance IDs, which start with 'i-' followed by either 8 or 17 lowercase hexadecimal characters.",
+      "format": "regex"
+    },
+    "score": 9.5,
+    "model_score": 9,
+    "syntax_score": 10,
+    "reasoning": "The regex ^i-([0-9a-f]{8}|[0-9a-f]{17})$ precisely matches the specification: literal 'i-' prefix, then either exactly 8 or exactly 17 lowercase hex characters, with full-string anchoring. The character class [0-9a-f] correctly excludes uppercase letters as required. The solution is concise and correct for the stated requirements; the only minor concerns are edge-case anchor behavior across regex engines and the absence of explanation or examples."
+  }
+]

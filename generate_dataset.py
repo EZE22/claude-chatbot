@@ -62,12 +62,11 @@ def parse_json(text):
 def generate_dataset():
     """Ask Claude to generate test tasks for the AWS code prompt.
 
-    Each task needs Python, JSON, or a regex to solve. The prompt asks
-    for raw JSON only, since newer models reject the prefill technique
-    used in the lesson.
+    Each task needs Python, JSON, or a regex to solve, and includes a
+    "format" field so the code grader knows which validator to run.
 
     Returns:
-        A list of dictionaries, each with a "task" key.
+        A list of dictionaries, each with "task" and "format" keys.
     """
     # Regular string, not an f-string, since nothing is filled in
     prompt = """
@@ -76,12 +75,14 @@ Generate an evaluation dataset for a prompt evaluation. The dataset will be used
 Example output:
 [
   {
-    "task": "Description of task"
+    "task": "Description of task",
+    "format": "python"
   }
 ]
 
 * Focus on tasks that can be solved by writing a single Python function, a single JSON object, or a single regex
 * Focus on tasks that do not require writing much code
+* The "format" value must be exactly one of: "python", "json", or "regex"
 
 Please generate 3 objects.
 Respond with only the JSON array. Do not use code fences or add any other text.
