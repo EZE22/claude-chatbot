@@ -1,0 +1,29 @@
+[
+  {
+    "scenario": "Competitive male marathon runner training for a sub-3 hour finish, needs high carbohydrate intake for long training runs",
+    "prompt_inputs": {
+      "height": "178",
+      "weight": "66",
+      "goal": "Improve endurance and optimize carbohydrate intake for sub-3 hour marathon",
+      "restrictions": "None"
+    }
+  },
+  {
+    "scenario": "Female powerlifter aiming to build lean muscle mass while staying within a weight class, following a vegetarian diet",
+    "prompt_inputs": {
+      "height": "165",
+      "weight": "62",
+      "goal": "Build lean muscle mass and increase squat and deadlift strength",
+      "restrictions": "Vegetarian"
+    }
+  },
+  {
+    "scenario": "Male competitive swimmer in a cutting phase who needs to lose body fat while preserving performance, with a dairy allergy",
+    "prompt_inputs": {
+      "height": "185",
+      "weight": "82",
+      "goal": "Reduce body fat while preserving muscle and maintaining high-intensity training performance",
+      "restrictions": "Dairy allergy"
+    }
+  }
+]
